@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kart Asistanı</title>
+<meta name="description" content="Resimli kartlardan Türkçe cümle kuran iletişim asistanı">
+<meta name="theme-color" content="#edf1fb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kart Asistanı">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="simgeler/simge-192.png">
+<link rel="apple-touch-icon" href="simgeler/simge-180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <section class="ust">
+    <div id="secilenler" class="serit" aria-label="Seçilen kartlar"></div>
+    <p id="cumle" aria-live="polite"></p>
+    <div id="secenekler" hidden>
+      <span>Bunu mu demek istedin?</span>
+      <div id="secenek-dugmeleri" class="dugmeler"></div>
+    </div>
+    <div class="dugmeler">
+      <button id="konus" class="ana" type="button" disabled>🔊 Konuş</button>
+      <button id="sil" type="button" disabled>Son kartı sil</button>
+      <button id="temizle" type="button" disabled>Temizle</button>
+    </div>
+    <p id="uyari" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Acil kartlar (tek dokunuşla konuşur)</h2>
+    <div id="acil" class="kartlar"></div>
+  </section>
+
+  <section>
+    <h2>Önerilen kartlar</h2>
+    <div id="oneriler" class="kartlar"></div>
+  </section>
+
+  <section>
+    <nav id="kategoriler" aria-label="Kart grupları"></nav>
+    <div id="kartlar" class="kartlar"></div>
+  </section>
+
+  <details>
+    <summary>Nasıl çalıştı?</summary>
+    <ol id="adimlar"></ol>
+  </details>
+
+  <details>
+    <summary>Yetişkin ayarları</summary>
+    <form id="ozel-form">
+      <h2>Yeni kart ekle</h2>
+      <label>Kartın adı <input id="ozel-ad" maxlength="20" required autocomplete="off" autocapitalize="off"></label>
+      <label>Grubu
+        <select id="ozel-kategori">
+          <option>Eşyalar</option><option>Yiyecekler</option><option>Yerler</option><option>Kişiler</option>
+        </select>
+      </label>
+      <label>Fotoğraf <input id="ozel-resim" type="file" accept="image/*" required></label>
+      <label id="yumusar-satiri" hidden>Hangisi doğru? <select id="ozel-yumusar"></select></label>
+      <button class="ana" type="submit">Kartı ekle</button>
+      <p id="ozel-durum" role="status"></p>
+    </form>
+    <h2>Eklenen kartlar</h2>
+    <ul id="ozel-liste"></ul>
+    <h2>Öğrenilen seçimler</h2>
+    <p>Konuş'a basınca seçilen kartlar kaydedilir ve öneriler buna göre değişir.
+       Kayıtlar ve fotoğraflar yalnızca bu cihazda tutulur.</p>
+    <div class="dugmeler"><button id="gecmisi-sil" type="button">Geçmişi sil</button></div>
+    <p id="gecmis-durum" role="status"></p>
+  </details>
+
+  <details>
+    <summary>Hakkında</summary>
+    <p>Kart Asistanı bir bitirme projesidir. Teşhis veya tedavi amacı taşımaz.</p>
+    <p>Piktogramlar: Sergio Palao. Kaynak: <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a>,
+       Aragon Hükümeti. Lisans: CC BY-NC-SA.</p>
+  </details>
+</main>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>

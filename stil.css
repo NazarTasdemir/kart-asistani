@@ -1,0 +1,79 @@
+/* Açık mavi ve lavanta tonları, saf beyaz ve parlak renk yok, animasyon yok. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: #edf1fb; }
+body {
+  margin: 0;
+  background: #edf1fb;
+  color: #2f3350;
+  font: 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px;
+  /* Çentik ve alt çizgi bölgesine taşmaz. */
+  padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+           calc(20px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+}
+h2 { font-size: 15px; margin: 0 0 8px; color: #525879; }
+a { color: #4a5bb0; }
+
+.ust { background: #fafbff; border: 1px solid #d5daf0; border-radius: 16px; padding: 14px; }
+.serit { display: flex; flex-wrap: wrap; gap: 6px; min-height: 74px; }
+.serit .kart { width: 68px; min-height: 74px; font-size: 12px; padding: 4px 2px; }
+.serit .kart img { width: 38px; height: 38px; }
+.serit .kart span { font-size: 26px; }
+.serit .bos { color: #5a6084; align-self: center; }
+#cumle { font-size: 26px; line-height: 1.25; font-weight: 600; margin: 10px 0; min-height: 33px; }
+#uyari { margin: 10px 0 0; font-size: 15px; color: #6a4478; }
+#uyari:empty { display: none; }
+#secenekler { margin-bottom: 12px; }
+#secenekler span { display: block; margin-bottom: 6px; color: #525879; font-size: 15px; }
+
+button {
+  font: inherit; color: inherit; background: #fafbff;
+  border: 2px solid #b3bbdf; border-radius: 12px; cursor: pointer;
+  touch-action: manipulation;            /* çift dokunuşta yakınlaşmaz */
+  -webkit-user-select: none; user-select: none;
+}
+button:active { background: #e3e7f8; }
+@media (hover: hover) { button:hover { border-color: #8f86cc; } }
+button:focus-visible { outline: 3px solid #4a5bb0; outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+.dugmeler button { padding: 8px 14px; min-height: 48px; }
+.ana, #kategoriler [aria-pressed="true"] { background: #cfcaf0; border-color: #a69ddb; font-weight: 600; }
+
+.kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.kart {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 104px; padding: 6px 4px; font-size: 15px; overflow-wrap: anywhere;
+}
+.kart img { width: 64px; height: 64px; object-fit: contain; filter: saturate(.75); -webkit-user-drag: none; }
+.kart span { font-size: 42px; line-height: 1.2; }
+#oneriler .kart { background: #deebfa; }
+#acil .kart { background: #e9e3f8; border-color: #b9abe0; line-height: 1.2; }
+#oneriler .kart img, #acil .kart img { background: #fafbff; border-radius: 8px; }
+
+#kategoriler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#kategoriler button { padding: 6px 12px; min-height: 44px; }
+
+/* Telefonda acil kartlar ve gruplar yana kaydırılan tek satır olur, kartlara yer kalır. */
+@media (max-width: 600px) {
+  #acil { display: flex; overflow-x: auto; padding-bottom: 4px; }
+  #acil .kart { flex: 0 0 92px; font-size: 14px; }
+  #acil .kart img { width: 52px; height: 52px; }
+  #kategoriler { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  #kategoriler button { flex: none; }
+}
+
+details { background: #fafbff; border: 1px solid #d5daf0; border-radius: 16px; padding: 12px 14px; }
+summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: start; margin: 14px 0 20px; }
+label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-width: 100%; }
+input, select {
+  font: inherit; color: inherit; padding: 8px 10px; max-width: 100%;
+  border: 2px solid #b3bbdf; border-radius: 10px; background: #fafbff;
+}
+form .ana, #ozel-liste button { padding: 8px 16px; min-height: 44px; }
+#ozel-liste { padding: 0; list-style: none; display: grid; gap: 8px; }
